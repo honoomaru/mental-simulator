@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+/* ==========================================
+   基本設定
+========================================== */
+.template-page {
+  font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+  background: #f3f6f9;
+  color: #1a2a3a;
+  margin: 0;
+  padding: 0;
+  line-height: 1.8;
+}
+
+/* ===== ヘッダー ===== */
+.template-page header {
+  background: #3b516a;
+  color: #fff;
+  text-align: center;
+  padding: 24px 0 16px;
+}
+.template-page header h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 700;
+}
+.template-page header .subtitle {
+  font-size: 0.95em;
+  color: #dbe6ef;
+  margin-top: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* ===== ナビゲーション ===== */
+nav.main-nav {
+  display: flex;
+  justify-content: center;
+  background: #5c7d9c;
+}
+nav.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+nav.main-nav li {
+  position: relative;
+}
+nav.main-nav > ul > li > a {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  border-radius: 6px 6px 0 0;
+  transition: background-color 0.4s, box-shadow 0.4s;
+
+  font-size: 14px;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+nav.main-nav > ul > li > a:hover {
+  background-color: #7c9ab8;
+  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ドロップダウン */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #f3f6fa;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  text-align: center;
+  z-index: 100;
+}
+.dropdown:hover > .dropdown-content { display: block; }
+.dropdown-content a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 0;
+  color: #2a2f35;
+  font-weight: 500;
+  font-size: 0.95em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background-color 0.3s;
+}
+.dropdown-content a:hover { background-color: #e6edf5; }
+.dropdown-content a:last-child { border-bottom: none; }
+
+/* ===== メイン ===== */
+main {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px 50px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  color: #2c3e50;
+}
+
+/* サイト紹介 */
+.about {
+  margin-bottom: 50px;
+}
+.about h2 {
+  position: relative;
+  color: #3b516a;
+  font-size: 1.4em;
+  margin-bottom: 1rem;
+  text-align: left;
+  padding-left: 12px;
+}
+.about h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #5c7d9c;
+  border-radius: 2px;
+}
+.about p {
+  text-align: left;
+  line-height: 1.9;
+  color: #333;
+}
+
+/* ===== 入力カード ===== */
+.input-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.08);
+  padding: 30px;
+  margin-bottom: 30px;
+  box-sizing: border-box;
+}
+
+/* セクション枠 */
+.section-block {
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  background: #f7f9fc;
+  border-radius: 10px;
+  position: relative;
+}
+
+/* 基本メンタル入力 */
+.input-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+.input-row span {
+  min-width: 120px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+.input-row input {
+  padding: 7px 10px;
+  border: 1px solid #bfc8d6;
+  border-radius: 6px;
+  background: #fff;
+  width: 140px;
+}
+
+/* カラム */
+.input-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.input-column {
+  width: 48%;
+  box-sizing: border-box;
+}
+.input-column h4 {
+  margin: 0 0 12px;
+  font-size: 1.1em;
+  color: #3b516a;
+}
+
+/* 量・回数入力欄 */
+.pair-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 5px 0;
+}
+.pair-row span {
+  text-align: right;
+  font-weight: 500;
+  color: #2c3e50;
+}
+.pair-row span:first-child { min-width: 10px; }
+.pair-row input {
+  width: 30%;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #bfc8d6;
+  background: #fff;
+  font-size: 0.95em;
+  box-sizing: border-box;
+}
+
+/* ===== ボタン ===== */
+.calc-btn, .mental1-btn, .copy-btn, .load-more-btn, .reset-block-btn {
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.calc-btn {
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: #5c7d9c;
+  border: none;
+  color: #fff;
+}
+.calc-btn:hover { background: #7c9ab8; }
+.mental1-btn {
+  padding: 4px 12px;
+  background: #3b516a;
+  color: #fff;
+  border: none;
+}
+.mental1-btn:hover { background: #546a87; }
+.copy-btn {
+  padding: 0 16px;
+  background: #5c7d9c;
+  color: #fff;
+  border: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95em;
+}
+.copy-btn:hover { background: #7c9ab8; }
+.load-more-btn {
+  margin-top: 15px;
+  padding: 8px 18px;
+  background: #3b516a;
+  color: #fff;
+  border: none;
+}
+.load-more-btn:hover { background: #546a87; }
+
+/* ===== リセットボタン ===== */
+:root {
+  --reset-btn-height: 38px;
+  --reset-btn-padding-x: 14px;
+  --reset-btn-top: 10px;
+  --reset-btn-right: 12px;
+  --reset-btn-bg: #4a90e2;
+  --reset-btn-bg-hover: #357ab7;
+  --reset-btn-color: #fff;
+  --reset-btn-border: #357ab7;
+  --reset-btn-border-radius: 6px;
+  --reset-btn-font-size: 0.95em;
+  --reset-btn-font-weight: 500;
+}
+.reset-block-btn {
+  position: absolute;
+  top: 21px;
+  right: 32px;
+  padding: 0 10px;
+  height: 23px;
+  line-height: 38px;
+  background: #f0f3f7;
+  color: #4a4a4a;
+  border: 1.3px solid #d9e0e8;
+  font-size: 0.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reset-block-btn:hover { background: #d9e0e8; transform: translateY(-1px); }
+
+/* ===== 基本メンタル枠 ===== */
+.section-block.basic-mental {
+  padding: 25px 15px 15px;
+}
+.section-block.basic-mental .input-row { margin-bottom: 12px; }
+
+/* ===== 表・結果 ===== */
+.result-box {
+  background: #eef3f8;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.95em;
+}
+table th, table td {
+  border: 1px solid #ccd5e0;
+  padding: 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+table th { background: #e7edf5; font-weight: 600; }
+
+/* ===== フッター ===== */
+footer {
+  background: #3b516a;
+  color: #fff;
+  text-align: center;
+  padding: 24px 0;
+  margin-top: 40px;
+  font-size: 0.95em;
+  letter-spacing: 0.03em;
+}
+footer a[href*="note.com/hono_maru"] {
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+footer a[href*="note.com/hono_maru"]:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* ===== 選択制御 ===== */
+body { user-select: none; }
+input, .result-box, table th, table td { user-select: text; }
+
+/* ===== 共通スタイル ===== */
+@media (min-width: 771px) { .mental-desc .break { display: block; } }
+@media (max-width: 770px) { .mental-desc .break { display: inline; } }
+
+/* ===== モバイルレスポンシブ ===== */
+@media (max-width: 833px) {
+  .input-columns { flex-direction: column; gap: 12px; }
+  .input-column { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .section-block.basic-mental,
+  .input-column { width: calc(100% - 16px); max-width: calc(100% - 16px); box-sizing: border-box; margin-left: 8px; margin-right: 8px; }
+  .section-block.basic-mental .input-row { flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
+  .section-block.basic-mental .input-row span { width: 100%; text-align: left; }
+  .section-block.basic-mental .input-row input { width: 100%; box-sizing: border-box; min-width: 50px; }
+  .section-block.basic-mental .input-row.current-mental-row { flex-direction: row; align-items: flex-start; gap: 6px; }
+  .section-block.basic-mental .input-row.current-mental-row input { flex: 1 1 auto; min-width: 40px; }
+  .section-block.basic-mental .input-row.current-mental-row .mental1-btn { flex: 0 0 auto; width: auto; margin: 0; }
+  .section-block.basic-mental .reset-block-btn { display: none; }
+  .input-column .pair-row { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; max-width: 100%; }
+  .input-column .pair-row span { width: 100%; text-align: left; }
+  .input-column .pair-row input { width: 180px; max-width: 100%; box-sizing: border-box; }
+  .reset-block-btn { position: static; display: inline-block; margin-top: 12px; margin-left: 8px; min-width: 60px; padding: 0 12px; height: 34px; line-height: 34px; white-space: nowrap; font-size: 0.85em; align-self: flex-end; width: auto; }
+  .calc-btn { width: 100%; padding: 12px 0; font-size: 1em; }
+  .result-box span,
+  #result-table span { display: block; width: 100%; }
+  .result-box { font-size: 0.9em; }
+
+  /* スマホ版ナビゲーション伸縮 */
+  nav.main-nav > ul > li > a {
+    font-size: calc(12px + 0.5vw);
+    padding: 6px 8px;
+  }
+}
+
+/* ===== 最終メンタル列 ===== */
+table th.final-mental,
+table td.final-mental { white-space: nowrap !important; word-break: normal !important; }
+@media (max-width: 770px) {
+  table th.final-mental,
+  table td.final-mental { white-space: normal !important; word-break: break-word !important; }
+}
+
+/* ===== テーブル全体 ===== */
+#result-table table {
+  width: 100%;
+  table-layout: auto;
+  font-size: clamp(12px, 1.2vw, 16px);
+  border-collapse: collapse;
+}
+@media (max-width: 770px) {
+  #result-table table { font-size: clamp(13.5px, 2vw, 16px); }
+  table th.final-mental,
+  table td.final-mental { white-space: normal; word-break: break-word; }
+}
+@media (min-width: 771px) {
+  #result-table th:nth-child(-n+3),
+  #result-table td:nth-child(-n+3) { width: 80px; white-space: nowrap; }
+  table th.final-mental,
+  table td.final-mental { width: auto; white-space: nowrap; }
+}
+
+/* ----- PC版固定 / スマホ版伸縮 ----- */
+nav.main-nav > ul > li > a {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  border-radius: 6px 6px 0 0;
+  transition: background-color 0.4s, box-shadow 0.4s;
+
+  font-size: inherit;
+  padding: 12px 24px;
+  white-space: normal;
+}
+
+/* ----- スマホ版のみ伸縮 ----- */
+@media (max-width: 833px) {
+  nav.main-nav > ul > li > a {
+    padding: 6px 8px;
+    font-size: calc(12px + 0.5vw);
+  }
+}

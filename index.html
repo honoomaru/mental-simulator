@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>メンタル調整機 | スクショウまとめ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body class="template-page">
+
+  <header>
+    <h1>
+      <a href="#" onclick="return false;" style="color: inherit; text-decoration: none;">
+        スクショウまとめ
+      </a>
+    </h1>
+    <p class="subtitle">スクショウ攻略に必要な情報・ツールをまとめたサイト</p>
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#" onclick="return false;">HOME</a></li>
+      <li class="dropdown">
+        <a href="#" onclick="return false;">各種ツール</a>
+        <div class="dropdown-content">
+          <a href="#" onclick="return false;">自傷計算</a>
+          <a href="#" onclick="return false;">スキル変換</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="#" onclick="return false;">攻略情報</a>
+        <div class="dropdown-content">
+          <a href="#" onclick="return false;">楽曲データ</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="return false;">お問合せ</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="about">
+      <h2>メンタル調整計算機</h2>
+<p class="mental-desc">
+  各種パラメータを入力して計算ボタンを押すと、<span class="break">メンタルを目標％以下にするために必要なノーツの組み合わせが、自動で一覧表示されます。</span>
+</p>
+    </section>
+
+    <div class="input-card">
+
+      <div class="section-block basic-mental">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <label class="input-row">
+              <span>初期メンタル：</span>
+              <input id="mental_init" type="number" value="3000" oninput="syncCurrentMental()" />
+            </label>
+            <label class="input-row">
+              <span>現在メンタル：</span>
+              <input id="current_mental" type="number" value="3000" />
+              <button class="mental1-btn" onclick="setMental1()">メンタル1</button>
+            </label>
+            <label class="input-row">
+              <span>目標％：</span>
+              <input id="target_percent" type="number" value="3">
+            </label>
+          </div>
+          <button class="reset-block-btn" onclick="resetBasic()" title="基本メンタルをリセット">リセット</button>
+        </div>
+      </div>
+
+      <div class="input-columns">
+
+        <div class="input-column section-block">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h4>追加ダメージ</h4>
+            <button class="reset-block-btn" onclick="resetDamage()" title="追加ダメージをリセット">リセット</button>
+          </div>
+          <div class="pair-row"><span>%1</span><input id="a1" type="number" value="0"><span>回数1</span><input id="b1" type="number" value="1"></div>
+          <div class="pair-row"><span>%2</span><input id="a2" type="number" value="0"><span>回数2</span><input id="b2" type="number" value="1"></div>
+          <div class="pair-row"><span>%3</span><input id="a3" type="number" value="0"><span>回数3</span><input id="b3" type="number" value="1"></div>
+        </div>
+
+        <div class="input-column section-block">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h4>追加回復</h4>
+            <button class="reset-block-btn" onclick="resetHeal()" title="追加回復をリセット">リセット</button>
+          </div>
+          <div class="pair-row"><span>%1</span><input id="c1" type="number" value="0"><span>回数1</span><input id="d1" type="number" value="1"></div>
+          <div class="pair-row"><span>%2</span><input id="c2" type="number" value="0"><span>回数2</span><input id="d2" type="number" value="1"></div>
+          <div class="pair-row"><span>%3</span><input id="c3" type="number" value="0"><span>回数3</span><input id="d3" type="number" value="1"></div>
+        </div>
+
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">計算する</button>
+    </div>
+
+    <section class="updates">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2>結果</h2>
+        <button id="copy-btn" class="copy-btn">コピー</button>
+      </div>
+      <div id="result-info" class="result-box"></div>
+      <div id="result-table"></div>
+      <button id="load-more" class="load-more-btn" style="display:none;">もっと表示</button>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 スクショウまとめ | Created by <a href="https://note.com/hono_maru" target="_blank" rel="noopener noreferrer">ほのお丸</a>
+  </footer>
+
+</body>
+</html>
